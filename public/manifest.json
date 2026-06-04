@@ -1,0 +1,10 @@
+{
+  "name": "BKFUN",
+  "short_name": "BKFUN",
+  "description": "Do real things. Upload proof. Build your story.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": []
+}
