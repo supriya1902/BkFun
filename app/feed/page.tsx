@@ -30,10 +30,12 @@ export default function FeedPage() {
           id,
           caption,
           image_url,
+          visibility,
           created_at,
           challenge:challenges(id, slug, category, title, description, difficulty, points),
           profile:profiles!posts_user_id_fkey(id, username, avatar_url),
-          likes(user_id)
+          likes(user_id),
+          comments(id)
         `)
         .order("created_at", { ascending: false });
       if (error) {
@@ -43,14 +45,18 @@ export default function FeedPage() {
       }
 
       const mapped: FeedPost[] = (data ?? []).map((row: any) => ({
-        id: row.id,
-        caption: row.caption,
-        image_url: row.image_url,
-        created_at: row.created_at,
-        challenge: row.challenge,
-        profile: row.profile,
-        like_count: row.likes?.length ?? 0,
-        liked_by_me: (row.likes ?? []).some((like: { user_id: string }) => like.user_id === user.id)
+         id: row.id,
+         caption: row.caption,
+         image_url: row.image_url,
+         visibility: row.visibility ?? "public",
+         created_at: row.created_at,
+         challenge: row.challenge,
+         profile: row.profile,
+         like_count: row.likes?.length ?? 0,
+         comment_count: row.comments?.length ?? 0,
+         liked_by_me: (row.likes ?? []).some(
+          (like: { user_id: string }) => like.user_id === user.id
+         )
       }));
 
       setPosts(mapped);
