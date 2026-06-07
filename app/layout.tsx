@@ -3,8 +3,11 @@ import "./globals.css";
 export const metadata = {
   title: "BKFUN",
   description: "Do real things. Upload proof. Build your story.",
-  manifest: "/manifest.json",
-  themeColor: "#09090b"
+  manifest: "/manifest.json"
+};
+
+export const viewport = {
+  themeColor: "#0f172a"
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
